@@ -59,7 +59,7 @@ function RemoteLinkChip({ href }: { href: string | null }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      title={`Open from outside the office (company email login): ${href}`}
+      title={`Open from outside the office: ${href}`}
       className="inline-flex items-center gap-1 bg-[#4edea3]/10 text-[#4edea3] hover:bg-[#4edea3]/20 px-2 py-0.5 rounded-xs font-mono text-[12px] border border-[#4edea3]/20 w-max max-w-full truncate transition-colors"
     >
       <span className="material-symbols-outlined text-[14px]">public</span>

@@ -12,6 +12,7 @@ export interface ServiceInput {
   baseUrl?: string | null;
   repoUrl?: string | null;
   workerRepoUrl?: string | null;
+  subdomain?: string | null;
   tags: string[];
   isLarge: boolean;
 }

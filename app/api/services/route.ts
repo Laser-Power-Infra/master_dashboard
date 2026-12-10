@@ -7,6 +7,7 @@ import {
 } from "@/lib/service-mapper";
 import { parsePublicUrl } from "@/types/service";
 import { normalizeRepoUrl } from "@/lib/repo-url";
+import { normalizeSubdomain } from "@/lib/subdomain";
 
 export async function GET() {
   invalidateServices(); // page load / refresh always reads the DB; only the background polls reuse the copy
@@ -63,6 +64,15 @@ export async function POST(request: Request) {
     );
   }
 
+  const rawSubdomain = body.subdomain == null ? "" : String(body.subdomain).trim();
+  const subdomain = normalizeSubdomain(rawSubdomain);
+  if (rawSubdomain && !subdomain) {
+    return Response.json(
+      { error: "subdomain must be a valid domain like exim.example.com" },
+      { status: 400 }
+    );
+  }
+
   const service = await prisma.service.create({
     data: {
       name,
@@ -75,6 +85,7 @@ export async function POST(request: Request) {
       baseUrl,
       repoUrl,
       workerRepoUrl,
+      subdomain,
       isLarge: Boolean(body.isLarge),
       tags: {
         connectOrCreate: tagNames.map((t: string) => ({

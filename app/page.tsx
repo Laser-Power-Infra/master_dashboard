@@ -447,7 +447,7 @@ export default function NexusPortDashboard() {
                                       href={remoteUrlFor(svc)!}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      title="Open from outside the office (company email login)"
+                                      title="Open from outside the office"
                                       className="text-[#4edea3] text-[10px] hover:underline block"
                                     >
                                       🌐 {remoteUrlFor(svc)!.replace("https://", "")}

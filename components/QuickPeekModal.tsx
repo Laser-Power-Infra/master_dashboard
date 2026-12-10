@@ -98,7 +98,7 @@ export default function QuickPeekModal({
                   href={remoteUrlFor(service)!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title="Open from outside the office (company email login)"
+                  title="Open from outside the office"
                   className="flex items-center gap-1 font-mono text-[11px] text-[#4edea3] hover:underline w-max"
                 >
                   <span className="material-symbols-outlined text-[13px]">public</span>

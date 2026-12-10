@@ -24,6 +24,8 @@ model Service {
   // Source control links — normalized to https://github.com/owner/repo
   repoUrl       String?
   workerRepoUrl String?
+  // Outside-office hostname (e.g. exim.gmdalui.co.in); the card link is https://<subdomain>
+  subdomain     String?  @unique
   tags          Tag[]
   isLarge     Boolean  @default(false)
   enabled     Boolean  @default(true)

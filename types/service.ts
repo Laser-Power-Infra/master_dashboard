@@ -75,6 +75,7 @@ export interface ServiceItem {
   baseUrl?: string | null;
   repoUrl?: string | null;
   workerRepoUrl?: string | null;
+  subdomain?: string | null;
   tags: string[];
   isLarge: boolean;
   enabled: boolean;

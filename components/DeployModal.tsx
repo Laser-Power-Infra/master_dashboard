@@ -11,6 +11,7 @@ import {
 } from "@/types/service";
 import type { ServiceInput } from "@/hooks/useServices";
 import { normalizeRepoUrl, repoSlug } from "@/lib/repo-url";
+import { normalizeSubdomain } from "@/lib/subdomain";
 
 interface DeployModalProps {
   isOpen: boolean;
@@ -52,6 +53,7 @@ export default function DeployModal({
   const [workerRepoUrl, setWorkerRepoUrl] = useState(
     editingService?.workerRepoUrl ?? ""
   );
+  const [subdomain, setSubdomain] = useState(editingService?.subdomain ?? "");
   const [description, setDescription] = useState(editingService?.description ?? "");
   const [tagsInput, setTagsInput] = useState(
     editingService?.tags
@@ -91,10 +93,21 @@ export default function DeployModal({
       ? "Not a github.com/owner/repo URL"
       : null;
 
+  const trimmedSubdomain = subdomain.trim();
+  const cleanSubdomain = normalizeSubdomain(trimmedSubdomain);
+  const subdomainError =
+    trimmedSubdomain && !cleanSubdomain
+      ? "Not a valid domain, e.g. exim.example.com"
+      : null;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
       window.alert("Service name is required");
+      return;
+    }
+    if (trimmedSubdomain && !cleanSubdomain) {
+      window.alert("Outside-office address must be a valid domain like exim.example.com");
       return;
     }
 
@@ -152,6 +165,7 @@ export default function DeployModal({
         baseUrl: cleanBaseUrl || null,
         repoUrl: cleanRepoUrl,
         workerRepoUrl: cleanWorkerRepoUrl,
+        subdomain: cleanSubdomain,
         description: description.trim() || null,
         tags: allTags.length > 0 ? allTags : [],
         isLarge,
@@ -361,6 +375,27 @@ export default function DeployModal({
                         </option>
                       ))}
                     </select>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label className="font-mono text-[10px] uppercase text-on-surface-variant">
+                      Outside-office address (optional)
+                    </label>
+                    <input
+                      className="hud-input w-full font-mono text-[12px] px-0 py-2 placeholder-outline/50"
+                      placeholder="exim.example.com"
+                      type="text"
+                      value={subdomain}
+                      onChange={(e) => setSubdomain(e.target.value)}
+                    />
+                    {subdomainError ? (
+                      <p className="font-mono text-[10px] text-error">{subdomainError}</p>
+                    ) : (
+                      <p className="font-mono text-[10px] text-outline truncate">
+                        {cleanSubdomain
+                          ? `→ https://${cleanSubdomain}`
+                          : "Cards show a link to this address when set. Not used for health checks."}
+                      </p>
+                    )}
                   </div>
                 </div>
               </section>

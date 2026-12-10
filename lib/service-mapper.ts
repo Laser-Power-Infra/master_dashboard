@@ -6,6 +6,7 @@ import {
   type HealthCheck as DbHealthCheck,
 } from "@/lib/generated/prisma/client";
 import { normalizeRepoUrl } from "@/lib/repo-url";
+import { normalizeSubdomain } from "@/lib/subdomain";
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   [Category.CORE_INFRASTRUCTURE]: "Core Infrastructure",
@@ -51,6 +52,7 @@ export interface ServiceView {
   baseUrl?: string | null;
   repoUrl?: string | null;
   workerRepoUrl?: string | null;
+  subdomain?: string | null;
   tags: string[];
   isLarge: boolean;
   enabled: boolean;
@@ -81,6 +83,7 @@ export function toServiceView(service: ServiceWithTags): ServiceView {
     // Re-normalize on read so legacy or hand-edited rows can never emit an unsafe href.
     repoUrl: normalizeRepoUrl(service.repoUrl),
     workerRepoUrl: normalizeRepoUrl(service.workerRepoUrl),
+    subdomain: normalizeSubdomain(service.subdomain),
     tags: service.tags.map((t) => t.name),
     isLarge: service.isLarge,
     enabled: service.enabled,

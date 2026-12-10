@@ -7,6 +7,7 @@ import {
 } from "@/lib/service-mapper";
 import { parsePublicUrl } from "@/types/service";
 import { normalizeRepoUrl } from "@/lib/repo-url";
+import { normalizeSubdomain } from "@/lib/subdomain";
 
 export async function PATCH(
   request: Request,
@@ -98,6 +99,18 @@ export async function PATCH(
       );
     }
     data[key] = normalized;
+  }
+
+  if (body.subdomain !== undefined) {
+    const raw = body.subdomain == null ? "" : String(body.subdomain).trim();
+    const normalized = normalizeSubdomain(raw);
+    if (raw && !normalized) {
+      return Response.json(
+        { error: "subdomain must be a valid domain like exim.example.com" },
+        { status: 400 }
+      );
+    }
+    data.subdomain = normalized;
   }
 
   if (body.tags !== undefined) {
