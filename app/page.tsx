@@ -440,7 +440,16 @@ export default function NexusPortDashboard() {
                                 <div>
                                   <span className="text-[#e3e1e9] font-bold">{svc.name}</span>
                                   <span className="text-outline text-[10px] block">
-                                    {displayAddress(svc)} • {getCompany(svc) ?? "—"}
+                                    <a
+                                      href={buildBaseUrl(svc)}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      title="Open on the office network"
+                                      className="hover:underline hover:text-[#00dce6]"
+                                    >
+                                      {displayAddress(svc)}
+                                    </a>{" "}
+                                    • {getCompany(svc) ?? "—"}
                                   </span>
                                   {remoteUrlFor(svc) && (
                                     <a

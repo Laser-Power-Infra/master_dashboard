@@ -151,9 +151,15 @@ export default function ServiceCard({
         </div>
 
         <div className="flex flex-wrap gap-2 mb-4">
-          <span className="bg-primary/10 text-[#00dce6] px-2 py-0.5 rounded-xs font-mono text-[12px] border border-[#00dce6]/20">
+          <a
+            href={buildBaseUrl(service)}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Open on the office network: ${buildBaseUrl(service)}`}
+            className="bg-primary/10 text-[#00dce6] px-2 py-0.5 rounded-xs font-mono text-[12px] border border-[#00dce6]/20 hover:underline"
+          >
             {displayAddress(service)}
-          </span>
+          </a>
           <RemoteLinkChip href={remoteHref} />
           <span className="bg-[#4edea3]/10 text-[#4edea3] px-2 py-0.5 rounded-xs font-mono text-[12px] border border-[#4edea3]/20">
             {service.protocol || "HTTP"}
@@ -260,9 +266,15 @@ export default function ServiceCard({
         </div>
 
         <div className="flex items-center gap-2 mb-4">
-          <span className="bg-[#34343a] text-outline px-2 py-0.5 rounded-xs font-mono text-[12px] border border-outline-variant/30 w-max">
+          <a
+            href={buildBaseUrl(service)}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Open on the office network: ${buildBaseUrl(service)}`}
+            className="bg-[#34343a] text-outline px-2 py-0.5 rounded-xs font-mono text-[12px] border border-outline-variant/30 w-max hover:underline"
+          >
             {displayAddress(service)}
-          </span>
+          </a>
           <span className="text-outline font-mono text-[10px] uppercase">
             {getCompany(service) ?? "—"}
           </span>
@@ -342,9 +354,15 @@ export default function ServiceCard({
       )}
 
       <div className="flex items-center gap-2 mb-4">
-        <span className="bg-primary/10 text-[#00dce6] px-2 py-0.5 rounded-xs font-mono text-[12px] border border-[#00dce6]/20 w-max">
+        <a
+          href={buildBaseUrl(service)}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Open on the office network: ${buildBaseUrl(service)}`}
+          className="bg-primary/10 text-[#00dce6] px-2 py-0.5 rounded-xs font-mono text-[12px] border border-[#00dce6]/20 w-max hover:underline"
+        >
           {displayAddress(service)}
-        </span>
+        </a>
         <span className="text-outline font-mono text-[10px] uppercase truncate">
           {getCompany(service) ?? "—"}
         </span>

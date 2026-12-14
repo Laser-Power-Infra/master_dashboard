@@ -91,7 +91,17 @@ export default function QuickPeekModal({
             <div>
               <h2 className="text-[18px] font-bold text-[#e3e1e9]">{service.name}</h2>
               <span className="font-mono text-[11px] text-on-surface-variant uppercase">
-                {getCompany(service) ?? "No Company"} {`//`} {displayAddress(service)} {`//`} {statusLabel}
+                {getCompany(service) ?? "No Company"} {`//`}{" "}
+                <a
+                  href={buildBaseUrl(service)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Open on the office network"
+                  className="hover:underline hover:text-[#00dce6]"
+                >
+                  {displayAddress(service)}
+                </a>{" "}
+                {`//`} {statusLabel}
               </span>
               {remoteUrlFor(service) && (
                 <a
