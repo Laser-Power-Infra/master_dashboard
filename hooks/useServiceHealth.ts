@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { buildPingUrl, isPublicService, type ServiceItem } from "@/types/service";
+import { buildPingUrl, isLoopbackUrl, type ServiceItem } from "@/types/service";
 
 export type HealthStatus = "online" | "offline" | "checking";
 
@@ -27,18 +27,20 @@ export function useServiceHealth(
 
   const url = service ? buildPingUrl(service) : "";
   const serviceId = service?.id ?? "";
-  const publicService = service ? isPublicService(service) : false;
+  // Server-side probe for everything the dashboard server can reach (LAN IPs, https): no CORS needed.
+  // Only loopback addresses mean "the viewer's own machine", so those stay a browser fetch.
+  const serverProbe = service ? !isLoopbackUrl(url) : false;
 
   useEffect(() => {
     if (!serviceId) return;
 
     let isMounted = true;
 
-    console.log(`[HealthCheck] START ${service?.name ?? serviceId} -> ${publicService ? "PROBE" : url}`);
+    console.log(`[HealthCheck] START ${service?.name ?? serviceId} -> ${serverProbe ? "PROBE" : url}`);
 
     const checkHealth = async () => {
-      if (publicService) {
-        // Public (Vercel/HTTPS): server-side probe — reads real status, no CORS issue.
+      if (serverProbe) {
+        // Server-side probe — reads real status, no CORS issue.
         console.log(`[HealthCheck] probing /api/services/${serviceId}/probe`);
         try {
           const res = await fetch(`/api/services/${serviceId}/probe`, {
@@ -124,7 +126,7 @@ export function useServiceHealth(
       isMounted = false;
       clearInterval(interval);
     };
-  }, [url, serviceId, intervalMs, timeoutMs, publicService, checkSignal]);
+  }, [url, serviceId, intervalMs, timeoutMs, serverProbe, checkSignal]);
 
   return { status, latency };
 }

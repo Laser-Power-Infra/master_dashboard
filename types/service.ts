@@ -23,10 +23,13 @@ export function getCommonTag(service: Pick<ServiceItem, "tags">): string | null 
   );
 }
 
-export function isPublicService(
-  service: Pick<ServiceItem, "protocol" | "baseUrl">
-): boolean {
-  return service.protocol === "HTTPS" || service.baseUrl?.startsWith("https://") === true;
+export function isLoopbackUrl(url: string): boolean {
+  try {
+    const host = new URL(url).hostname;
+    return host === "localhost" || host.startsWith("127.") || host === "[::1]";
+  } catch {
+    return false;
+  }
 }
 
 export function displayAddress(
